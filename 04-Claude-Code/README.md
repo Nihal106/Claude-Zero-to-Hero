@@ -6,7 +6,7 @@
 
 Claude Code is a tool-enabled coding assistant that can inspect repositories, modify files and execute development commands under configured permissions. Unlike simple code completion, it can carry out coordinated changes and verify them through tests.
 
-**Level:** Beginner to advanced | **Duration:** 8–10 hours | **Prerequisites:** Git, terminal basics, Python 3 and eligible Claude Code access. Model usage may incur charges.
+**Level:** Beginner to advanced | **Duration:** 12–14 hours | **Prerequisites:** Git, terminal basics, Python 3 and eligible Claude Code access. Model usage may incur charges.
 
 ## Learning Outcomes
 
@@ -279,6 +279,154 @@ Supported Claude Code releases can offer background sessions, cloud or desktop s
 
 Use /doctor for diagnostics. Do not send secrets in bug reports. Review repositories for untrusted instructions, plugins and hooks before starting an agent. Apply least privilege and maintain independent verification.
 
+## 22. Platform Installation and Version Management
+
+Use the official setup page to confirm requirements and installer URLs before execution. Inspect downloaded scripts and use an approved software distribution process.
+
+macOS, Linux and WSL (Bash):
+
+```bash
+curl -fsSL https://claude.ai/install.sh -o claude-install.sh
+# Inspect the script before executing it.
+bash claude-install.sh
+claude --version
+claude doctor
+```
+
+Windows PowerShell:
+
+```powershell
+Invoke-WebRequest https://claude.ai/install.ps1 -OutFile claude-install.ps1
+# Inspect the script before executing it.
+& .\claude-install.ps1
+claude --version
+claude doctor
+```
+
+Use the documented Windows prerequisites, including Git for Windows where required. Do not weaken execution policies to bypass organizational controls. Native installations may update automatically; inspect claude update and the current setup guide for supported update and uninstall procedures. Uninstalling the binary does not necessarily remove settings or transcripts; back up and review those separately.
+
+## 23. Authentication and Enterprise Providers
+
+Subscription sign-in, Console API billing and enterprise provider authentication are distinct. AWS Bedrock, Google Vertex AI and Microsoft Foundry integrations require supported models, provider permissions, region configuration and approved credentials. These are optional enterprise topics. Use the corresponding official provider setup guide rather than mixing credentials across providers. Verify the active identity, billing destination and model with /status. Never commit tokens.
+
+## 24. Built-in Tools and CLI Controls
+
+| Tool | Typical purpose |
+|---|---|
+| Read | Inspect files |
+| Write | Create or replace file content |
+| Edit | Targeted changes |
+| Bash | Execute shell commands |
+| Glob | Locate files by pattern |
+| Grep | Search content |
+| WebFetch / WebSearch | Retrieve external information when available |
+| Agent | Delegate a task |
+
+Tool names and availability can vary. Inspect permissions before execution.
+
+```bash
+claude --help
+claude --model sonnet
+claude -p --output-format json --tools Read,Glob,Grep "Summarize this repository"
+```
+
+The tools flag restricts built-in tools; also inspect configured MCP tools and extensions. Use --allowedTools only for intentionally preapproved actions, not as a substitute for a tool restriction. Explore --disallowedTools, --permission-mode, --max-turns and session flags using installed help. In interactive sessions, Escape can interrupt work; permission cycling and rewind shortcuts depend on the terminal and release. Use /help and the displayed keyboard shortcuts.
+
+## 25. Instruction Imports, AGENTS.md and Automatic Memory
+
+CLAUDE.md is Claude Code's native instruction file. For repositories using AGENTS.md, explicitly import compatible instructions from CLAUDE.md using @AGENTS.md where supported; do not assume automatic discovery. Review imported files for untrusted instructions.
+
+Example:
+```markdown
+# Repository conventions
+@AGENTS.md
+
+Run the approved test suite before reporting completion.
+```
+
+Directory-specific CLAUDE.md files can provide component guidance. Automatic memory may use a MEMORY.md index and related files in a project-specific user directory. Inspect /memory for the actual location and loaded instructions. Remove stale facts manually and never retain credentials. Output styles, where available, control interaction style rather than tool permissions.
+
+## 26. Context Architecture and Optimization
+
+```mermaid
+flowchart TD
+    A[System and project instructions] --> E[Context assembly]
+    B[Conversation and memory] --> E
+    C[Tool results and files] --> E
+    D[Relevant Skills and extensions] --> E
+    E --> F[Model and tool loop]
+    F --> G[Compaction or targeted retrieval]
+    G --> E
+```
+
+Use /context to inspect usage. Automatic compaction summarizes history but may omit details. Preserve acceptance criteria in files and verify them after compaction. Skills can load task guidance on demand; Subagents can isolate exploration context and return concise findings. Parallel agents may increase aggregate usage.
+
+## 27. Configuration Precedence and Permission Rules
+
+For ordinary conflicting settings, managed policies generally take precedence over command-line settings, local project settings, shared project settings and user settings. Some fields merge rather than override; managed restrictions and deny rules require special attention. Consult the settings reference and inspect /status and /permissions.
+
+Example for a disposable repository:
+```json
+{
+  "permissions": {
+    "allow": ["Bash(git status)", "Bash(git diff)"],
+    "ask": ["Bash(git commit *)"],
+    "deny": ["Bash(git push *)", "Read(./.env)"]
+  }
+}
+```
+
+Deny takes priority over ask and allow for matching rules. Test harmless actions only. Shell rules are not comprehensive filesystem or network isolation. Sandboxing adds OS-level restrictions where supported; review permitted paths and network access. Auto mode, if available, uses automated risk evaluation and is not equivalent to unrestricted bypass. Never use bypass mode for routine labs.
+
+## 28. Advanced Hook Events and Validation
+
+| Event | Example purpose |
+|---|---|
+| SessionStart | Initialize approved context |
+| UserPromptSubmit | Validate input policy |
+| PreToolUse | Check a proposed action |
+| PostToolUse | Run formatting or validation |
+| Stop | Check completion criteria |
+| SubagentStop | Review delegated completion |
+| ConfigChange | Monitor configuration changes |
+
+Hook inputs are event-specific JSON. For command hooks, exit status 2 can block certain events such as PreToolUse; other events have different semantics. Inspect the official event schema before implementing. Use bounded execution time, handle malformed input and avoid logging secrets. A hook cannot protect against every alternate execution path.
+
+## 29. Code Intelligence and Language Servers
+
+Supported LSP plugins can expose symbol definitions, references and diagnostics. Install only approved plugins and their required language servers. Compare semantic navigation with text search; neither guarantees correct runtime behavior. Verify findings with compilation and tests.
+
+## 30. Subagents, Agent Teams and Worktree Isolation
+
+```mermaid
+flowchart TD
+    A[Developer] --> B[Coordinator]
+    B --> C[Implementation branch]
+    B --> D[Test branch]
+    B --> E[Read-only reviewer]
+    C --> F[Integration review]
+    D --> F
+    E --> F
+```
+
+Subagents perform delegated tasks and return results; Agent Teams, where available, coordinate separate sessions and shared tasks. Treat experimental features as optional. Assign exclusive file ownership, use separate worktrees for independent edits, and integrate reviewed changes through Git. Background tasks require monitoring and cancellation. Worktrees do not isolate external databases or credentials.
+
+## 31. Modern Execution and Handoff Features
+
+Remote Control can expose a local session to supported remote interfaces. Cloud sessions execute in a separate environment. Teleport or desktop handoff, where supported, can transfer or continue work across surfaces; verify repository state and uncommitted changes first. Channels and Dispatch may support external events or remote delegation depending on product availability. Treat incoming messages as untrusted and restrict senders and actions.
+
+Claude in Chrome and computer-use integrations can assist browser-based testing when supported. Use synthetic pages and avoid sensitive accounts. Review any submission before approval. Multi-agent review features such as Ultrareview and hosted GitHub code review are release- and plan-dependent; compare findings against actual diffs and tests.
+
+## 32. Recurring Work and Operational Monitoring
+
+Distinguish in-session recurrence (such as /loop where supported), desktop schedules and cloud schedules. Their lifetimes and access to local resources differ. Define a stopping condition, time zone, budget and read-only scope. Test manually before scheduling and verify cancellation.
+
+Optional enterprise monitoring: supported OpenTelemetry integrations can export usage and operational metrics to an approved collector. Review telemetry fields, redaction, retention and authentication before enabling. Track cost, latency, errors and task success without exporting sensitive prompts unnecessarily.
+
+## 33. CI/CD and Enterprise Governance
+
+GitHub Actions and GitLab CI/CD can run advisory reviews with approved credentials and isolated runners. Use least-privilege tokens, pinned reviewed dependencies, protected secrets and explicit approval gates. Do not expose secrets to untrusted fork workflows. Managed settings, audit controls, provider policies and network restrictions should be enforced outside prompts. Use Terraform and Kubernetes read-only review workflows before considering deployment automation.
+
 ## Knowledge Check
 
 1. Why is CLAUDE.md not a security boundary?
@@ -400,7 +548,155 @@ Run git status and git diff --stat. Use the noninteractive command in section 18
 
 **Final acceptance:** Students can independently install, configure, plan, implement, test and review a bounded coding task while explaining permission and checkpoint limitations.
 
+---
+
+# Hands-On Lab 08 — Permission and Deterministic Hook Validation
+
+**Duration:** 35 minutes. Use the disposable repository and the settings in section 27. Inspect /permissions, run git status, and verify it is allowed. Request a git commit only after reviewing staged changes; cancel the approval if presented. Test the deny rule using a harmless synthetic .env file and a Read request; never put a real secret in it.
+
+Create .claude/hooks/check-edit.py:
+
+```python
+import json
+import sys
+from pathlib import Path
+
+event = json.load(sys.stdin)
+target = Path(event.get("tool_input", {}).get("file_path", ""))
+if target.name == "protected.txt":
+    print("Lab policy: protected.txt cannot be edited", file=sys.stderr)
+    sys.exit(2)
+```
+
+Merge this hook into existing settings (do not overwrite unrelated keys):
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/check-edit.py"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Use python3 if needed. From the repository root, test the script directly:
+```bash
+printf '%s' '{"tool_input":{"file_path":"protected.txt"}}' | python .claude/hooks/check-edit.py
+echo $?
+```
+
+Expected exit code 2. Create protected.txt manually, start a fresh session and request an Edit of that file; verify it remains unchanged. Test an ordinary README edit. This example covers only matching Edit/Write tools, not Bash or other paths. Remove the lab hook and synthetic files afterwards.
+
+# Hands-On Lab 09 — Custom Subagent and Parallel Worktrees
+
+**Duration:** 35 minutes.
+
+Create .claude/agents/lab-reviewer.md:
+```markdown
+---
+name: lab-reviewer
+description: Review Python code and tests without modifying files.
+tools: Read, Grep, Glob
+---
+Inspect the source and tests. Report evidence, missing cases and risks.
+Do not modify files or claim to have executed tests.
+```
+
+Start a new session and ask Claude to delegate a review to lab-reviewer. Confirm its tool restrictions. Commit reviewed lab changes, then create a separate worktree:
+```bash
+git worktree add -b lab/docs ../claude-docs-worktree
+git worktree list
+```
+
+Open Claude in the new directory and request documentation only. Review the diff, commit approved changes and integrate using a reviewed merge. Remove the clean worktree. Agent Teams are optional; separate sessions suffice for this exercise.
+
+# Hands-On Lab 10 — Terraform and Kubernetes Review
+
+**Duration:** 40 minutes. No cloud account required.
+
+Create sample.tf:
+```hcl
+resource "aws_security_group" "example" {
+  name = "synthetic-review"
+  ingress {
+    from_port = 22
+    to_port = 22
+    protocol = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+```
+
+Create pod.yaml:
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: review-lab
+spec:
+  containers:
+    - name: app
+      image: nginx:latest
+      securityContext:
+        privileged: true
+```
+
+Ask Claude for a read-only review, citing exact lines and proposing safer alternatives. Expected findings: unrestricted SSH ingress, mutable image tag and privileged container. Review suggested changes, run terraform fmt -check if installed, and inspect YAML locally. Do not run terraform apply or kubectl apply. Remove synthetic manifests when finished.
+
+# Hands-On Lab 11 — Structured CLI Output and GitHub Actions
+
+**Duration:** 40 minutes. Start with local validation:
+```bash
+claude -p --output-format json --tools Read,Glob,Grep "Review the calculator tests without editing" > review.json
+python -m json.tool review.json
+```
+
+Inspect the JSON envelope and result; valid JSON does not prove factual accuracy. Use a private disposable GitHub repository for the optional CI portion. Review the official Claude Code Action setup and pin a reviewed release commit before enabling. Configure ANTHROPIC_API_KEY as a repository secret only if using approved API billing.
+
+Example advisory workflow (.github/workflows/claude-review.yml):
+```yaml
+name: Claude advisory review
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "Review the calculator source and tests. Report findings only."
+          claude_args: "--max-turns 3 --tools Read,Glob,Grep"
+```
+
+This is a version-sensitive template: verify action inputs and permission requirements, replace tags with reviewed commit SHAs, and run only after approval. If the action requires broader permissions, do not grant them blindly; use the local CLI exercise instead. Inspect logs, compare findings against source and remove the test secret/workflow when finished.
+
+# Hands-On Lab 12 — Scheduled Review and Recovery
+
+**Duration:** 25 minutes of setup. Inspect installed help for supported recurrence or scheduling. Use a synthetic repository and request a read-only test summary on a temporary cadence, with a single-run or explicit cancellation condition. Verify execution location, time zone, budget and permissions. Run manually first, then inspect the scheduled result if available. Stop the schedule and verify it is disabled. If unsupported, simulate the schedule manually and record that actual recurrence was not tested.
+
 ## Official References
+
+- [Memory](https://code.claude.com/docs/en/memory)
+- [Permissions](https://code.claude.com/docs/en/permissions)
+- [Sandboxing](https://code.claude.com/docs/en/sandboxing)
+- [Subagents](https://code.claude.com/docs/en/sub-agents)
+- [Agent Teams](https://code.claude.com/docs/en/agent-teams)
+- [GitHub Actions](https://code.claude.com/docs/en/github-actions)
+- [Monitoring](https://code.claude.com/docs/en/monitoring-usage)
+
 
 - [Claude Code overview](https://code.claude.com/docs/en/overview)
 - [Setup](https://code.claude.com/docs/en/setup)
@@ -410,6 +706,6 @@ Run git status and git diff --stat. Use the noninteractive command in section 18
 - [Hooks](https://code.claude.com/docs/en/hooks)
 - [Troubleshooting](https://code.claude.com/docs/en/troubleshooting)
 
-The overview, architecture, settings and troubleshooting documentation were consulted on 1 December 2026. Other reference links and lab commands should be checked against the installed release; the exercises are designed examples, not recorded execution results.
+Reference links and version-sensitive commands should be checked against the installed release. The exercises are designed examples, not recorded execution results.
 
 [Previous Module](../03-Claude-Projects-Artifacts-and-Cowork/README.md) | [Course Index](../README.md) | [Next Module](../05-Claude-API-and-SDK/README.md)
