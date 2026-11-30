@@ -2,28 +2,33 @@
 
 Test datasets, rubrics, hallucinations, tool selection and failure recovery.
 
-## Existing lesson material
+## Lesson topics
 
-- [Output Evaluation and Validation](../04-Output-Evaluation-and-Validation/)
-- [Introduction to Output Evaluation](../04-Output-Evaluation-and-Validation/01-Introduction-to-Output-Evaluation/README.md)
-- [Detecting Hallucinations](../04-Output-Evaluation-and-Validation/02-Detecting-Hallucinations/README.md)
-- [Fact-Checking Techniques](../04-Output-Evaluation-and-Validation/03-Fact-Checking-Techniques/README.md)
-- [Evaluating Completeness](../04-Output-Evaluation-and-Validation/04-Evaluating-Completeness/README.md)
-- [Evaluating Relevance](../04-Output-Evaluation-and-Validation/05-Evaluating-Relevance/README.md)
-- [Evaluating Consistency](../04-Output-Evaluation-and-Validation/06-Evaluating-Consistency/README.md)
-- [Evaluating Generated Code](../04-Output-Evaluation-and-Validation/07-Evaluating-Generated-Code/README.md)
-- [Evaluating Data and Calculations](../04-Output-Evaluation-and-Validation/08-Evaluating-Data-and-Calculations/README.md)
-- [Human-in-the-Loop Validation](../04-Output-Evaluation-and-Validation/09-Human-in-the-Loop-Validation/README.md)
-- [Output Evaluation Lab](../04-Output-Evaluation-and-Validation/10-Output-Evaluation-Lab/README.md)
+### Output Evaluation and Validation
 
-- [Troubleshooting and Optimization](../08-Troubleshooting-and-Optimization/)
-- [Why AI Responses Fail](../08-Troubleshooting-and-Optimization/01-Why-AI-Responses-Fail/README.md)
-- [Missing Context](../08-Troubleshooting-and-Optimization/02-Missing-Context/README.md)
-- [Ambiguous Instructions](../08-Troubleshooting-and-Optimization/03-Ambiguous-Instructions/README.md)
-- [Long Documents and Context Limits](../08-Troubleshooting-and-Optimization/04-Long-Documents-and-Context-Limits/README.md)
-- [Model Selection](../08-Troubleshooting-and-Optimization/05-Model-Selection/README.md)
-- [Iterative Troubleshooting](../08-Troubleshooting-and-Optimization/06-Iterative-Troubleshooting/README.md)
-- [Quality, Speed, and Cost](../08-Troubleshooting-and-Optimization/07-Quality-Speed-and-Cost/README.md)
-- [Platform Limitations](../08-Troubleshooting-and-Optimization/08-Platform-Limitations/README.md)
-- [Troubleshooting Lab](../08-Troubleshooting-and-Optimization/09-Troubleshooting-Lab/README.md)
+- **Introduction to Output Evaluation:** Understand why generated responses need review.
+- **Detecting Hallucinations:** Identify unsupported or fabricated claims.
+- **Fact-Checking Techniques:** Verify important claims using reliable sources.
+- **Evaluating Completeness:** Check whether an answer satisfies all requirements.
+- **Evaluating Relevance:** Determine whether a response addresses the actual task.
+- **Evaluating Consistency:** Identify contradictions and inconsistencies.
+- **Evaluating Generated Code:** Test code for correctness, security, and maintainability.
+- **Evaluating Data and Calculations:** Independently validate important results.
+- **Human-in-the-Loop Validation:** Establish appropriate human review checkpoints.
+- **Output Evaluation Lab:** Compare, assess, and improve AI-generated responses.
 
+### Troubleshooting and Optimization
+
+- **Why AI Responses Fail:** Understand common causes of poor results.
+- **Missing Context:** Identify when additional information is required.
+- **Ambiguous Instructions:** Improve unclear prompts.
+- **Long Documents and Context Limits:** Handle large amounts of information effectively.
+- **Model Selection:** Choose a suitable model for the task.
+- **Iterative Troubleshooting:** Refine a response systematically.
+- **Quality, Speed, and Cost:** Balance output quality and resource constraints.
+- **Platform Limitations:** Recognize when a task needs another tool or approach.
+- **Troubleshooting Lab:** Diagnose and improve a failing AI workflow.
+
+## Further reading
+
+[Claude documentation](https://docs.anthropic.com/) · [Original course materials (main branch)](https://github.com/Nihal106/Claude-Zero-to-Hero/tree/main)

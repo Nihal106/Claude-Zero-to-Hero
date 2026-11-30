@@ -75,24 +75,12 @@ By completing this repository, you will learn how to:
 - Explain the difference between AI assistants, workflow automation, and agentic AI systems.
 - Understand agent loops, tool use, memory, orchestration, and human approval at an introductory level.
 - Recognize the safety, security, and evaluation challenges of tool-using AI systems.
-- Prepare for the Claude learning resources using the current official exam blueprint.
 
 ---
 
 ## 👥 Who Is This Repository For?
 
-This learning path is designed for:
-
-
-
-
-
-
-
-
-
-
-
+This learning path is designed for students, developers, DevOps and cloud engineers, QA engineers, data analysts and business professionals.
 
 No advanced programming knowledge is required for the core learning modules.
 
@@ -163,15 +151,6 @@ Some Claude features may require an eligible account, subscription, or additiona
 - [Anthropic Learn](https://www.anthropic.com/learn)
 - [GitHub](https://github.com/)
 - [Markdown Guide](https://www.markdownguide.org/)
-
-
-
-
-
-
-
-
-
 
 Additional AI assistants may be used to compare approaches and understand transferable concepts.
 

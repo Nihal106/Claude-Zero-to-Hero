@@ -2,19 +2,23 @@
 
 System instructions, few-shot examples, XML tags, structured prompts and context management.
 
-## Existing lesson material
+## Lesson topics
 
-- [Prompt Engineering](../03-Prompt-Engineering/)
-- [Introduction to Prompt Engineering](../03-Prompt-Engineering/01-Introduction-to-Prompt-Engineering/README.md)
-- [Anatomy of a Good Prompt](../03-Prompt-Engineering/02-Anatomy-of-a-Good-Prompt/README.md)
-- [Role and Context](../03-Prompt-Engineering/03-Role-and-Context/README.md)
-- [Clear Instructions](../03-Prompt-Engineering/04-Clear-Instructions/README.md)
-- [Zero-Shot Prompting](../03-Prompt-Engineering/05-Zero-Shot-Prompting/README.md)
-- [Few-Shot Prompting](../03-Prompt-Engineering/06-Few-Shot-Prompting/README.md)
-- [Structured Output Prompts](../03-Prompt-Engineering/07-Structured-Output-Prompts/README.md)
-- [Prompt Decomposition](../03-Prompt-Engineering/08-Prompt-Decomposition/README.md)
-- [Iterative Prompting](../03-Prompt-Engineering/09-Iterative-Prompting/README.md)
-- [Reusable Prompt Templates](../03-Prompt-Engineering/10-Reusable-Prompt-Templates/README.md)
-- [Common Prompting Mistakes](../03-Prompt-Engineering/11-Common-Prompting-Mistakes/README.md)
-- [Prompt Engineering Lab](../03-Prompt-Engineering/12-Prompt-Engineering-Lab/README.md)
+### Prompt Engineering
 
+- **Introduction to Prompt Engineering:** Understand the purpose of prompt design.
+- **Anatomy of a Good Prompt:** Identify instructions, context, task, constraints, and output format.
+- **Role and Context:** Provide useful background for a task.
+- **Clear Instructions:** Reduce ambiguity and conflicting requirements.
+- **Zero-Shot Prompting:** Give instructions without examples.
+- **Few-Shot Prompting:** Provide examples to guide the response.
+- **Structured Output Prompts:** Request tables, lists, JSON, and other formats.
+- **Prompt Decomposition:** Break complex tasks into manageable steps.
+- **Iterative Prompting:** Improve responses through follow-up instructions.
+- **Reusable Prompt Templates:** Create templates for recurring tasks.
+- **Common Prompting Mistakes:** Identify ineffective prompting patterns.
+- **Prompt Engineering Lab:** Improve prompts through practical exercises.
+
+## Further reading
+
+[Claude documentation](https://docs.anthropic.com/) · [Original course materials (main branch)](https://github.com/Nihal106/Claude-Zero-to-Hero/tree/main)

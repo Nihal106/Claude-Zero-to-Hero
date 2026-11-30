@@ -2,20 +2,24 @@
 
 Agent loops, routing, parallelization, orchestration and human escalation.
 
-## Existing lesson material
+## Lesson topics
 
-- [Agentic AI and Advanced Concepts](../13-Advanced-AI-Concepts/)
-- [Introduction to LLM APIs](../13-Advanced-AI-Concepts/01-Introduction-to-LLM-APIs/README.md)
-- [API Authentication and Security](../13-Advanced-AI-Concepts/02-API-Authentication-and-Security/README.md)
-- [Tool Use and Function Calling](../13-Advanced-AI-Concepts/03-Tool-Use-and-Function-Calling/README.md)
-- [Structured Responses](../13-Advanced-AI-Concepts/04-Structured-Responses/README.md)
-- [Retrieval-Augmented Generation (RAG)](../13-Advanced-AI-Concepts/05-Retrieval-Augmented-Generation-RAG/README.md)
-- [Model Context Protocol (MCP)](../13-Advanced-AI-Concepts/06-Model-Context-Protocol-MCP/README.md)
-- [AI Agents and Agentic AI](../13-Advanced-AI-Concepts/07-AI-Agents/README.md)
-- [Agent Loops: Plan, Act, Observe, Repeat](../13-Advanced-AI-Concepts/08-Agent-Loops-Plan-Act-Observe-Repeat/README.md)
-- [Agent Memory and Context](../13-Advanced-AI-Concepts/09-Agent-Memory-and-Context/README.md)
-- [Workflow Orchestration and Multi-Agent Systems](../13-Advanced-AI-Concepts/10-Workflow-Orchestration-and-Multi-Agent-Systems/README.md)
-- [Human Approval and Agent Safety](../13-Advanced-AI-Concepts/11-Human-Approval-and-Agent-Safety/README.md)
-- [AI Application and Agent Evaluation](../13-Advanced-AI-Concepts/12-AI-Application-and-Agent-Evaluation/README.md)
-- [Build a Simple Tool-Using Agent](../13-Advanced-AI-Concepts/13-Build-a-Simple-Tool-Using-Agent/README.md)
+### Agentic AI and Advanced Concepts
 
+- **Introduction to LLM APIs:** Understand how applications communicate with AI models.
+- **API Authentication and Security:** Learn secure credential handling and access control.
+- **Tool Use and Function Calling:** Understand how a model can request an application to run an approved tool.
+- **Structured Responses:** Work with constrained output formats.
+- **Retrieval-Augmented Generation (RAG):** Understand retrieval from external knowledge sources.
+- **Model Context Protocol (MCP):** Learn how MCP can connect AI applications to compatible tools and data sources.
+- **AI Agents and Agentic AI:** Distinguish assistants, automation, and agents; understand goals, autonomy, and boundaries.
+- **Agent Loops: Plan, Act, Observe, Repeat:** Learn the basic cycle behind many tool-using agent systems.
+- **Agent Memory and Context:** Explore conversation state, persistent memory concepts, and retrieval boundaries.
+- **Workflow Orchestration and Multi-Agent Systems:** Understand when to use a single agent, a defined workflow, or multiple agents.
+- **Human Approval and Agent Safety:** Apply least privilege, approval gates, limits, and safe handling of external actions.
+- **AI Application and Agent Evaluation:** Evaluate correctness, tool selection, task completion, and failure recovery.
+- **Build a Simple Tool-Using Agent:** Build a small educational agent with restricted tools and human oversight.
+
+## Further reading
+
+[Claude documentation](https://docs.anthropic.com/) · [Original course materials (main branch)](https://github.com/Nihal106/Claude-Zero-to-Hero/tree/main)

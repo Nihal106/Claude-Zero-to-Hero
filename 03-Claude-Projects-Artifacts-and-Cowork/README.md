@@ -2,28 +2,33 @@
 
 Knowledge bases, document analysis, reusable instructions and professional workflows.
 
-## Existing lesson material
+## Lesson topics
 
-- [AI-Assisted Workflows](../05-AI-Assisted-Workflows/)
-- [Introduction to AI Workflows](../05-AI-Assisted-Workflows/01-Introduction-to-AI-Workflows/README.md)
-- [Identifying Suitable Tasks](../05-AI-Assisted-Workflows/02-Identifying-Suitable-Tasks/README.md)
-- [Research and Information Synthesis](../05-AI-Assisted-Workflows/03-Research-and-Information-Synthesis/README.md)
-- [Document Summarization](../05-AI-Assisted-Workflows/04-Document-Summarization/README.md)
-- [Professional Writing](../05-AI-Assisted-Workflows/05-Professional-Writing/README.md)
-- [Brainstorming and Planning](../05-AI-Assisted-Workflows/06-Brainstorming-and-Planning/README.md)
-- [Problem Decomposition](../05-AI-Assisted-Workflows/07-Problem-Decomposition/README.md)
-- [Designing Repeatable Workflows](../05-AI-Assisted-Workflows/08-Designing-Repeatable-Workflows/README.md)
-- [Workflow Quality Checks](../05-AI-Assisted-Workflows/09-Workflow-Quality-Checks/README.md)
-- [Measuring Productivity](../05-AI-Assisted-Workflows/10-Measuring-Productivity/README.md)
-- [AI Workflow Lab](../05-AI-Assisted-Workflows/11-AI-Workflow-Lab/README.md)
+### AI-Assisted Workflows
 
-- [Projects and Knowledge Management](../06-Projects-and-Knowledge-Management/)
-- [Chats vs Projects](../06-Projects-and-Knowledge-Management/01-Chats-vs-Projects/README.md)
-- [Project Instructions](../06-Projects-and-Knowledge-Management/02-Project-Instructions/README.md)
-- [Knowledge Files](../06-Projects-and-Knowledge-Management/03-Knowledge-Files/README.md)
-- [Context Management](../06-Projects-and-Knowledge-Management/04-Context-Management/README.md)
-- [Organizing Reference Material](../06-Projects-and-Knowledge-Management/05-Organizing-Reference-Material/README.md)
-- [Maintaining Current Information](../06-Projects-and-Knowledge-Management/06-Maintaining-Current-Information/README.md)
-- [Project Limitations](../06-Projects-and-Knowledge-Management/07-Project-Limitations/README.md)
-- [Building a Knowledge Workspace](../06-Projects-and-Knowledge-Management/08-Building-a-Knowledge-Workspace/README.md)
+- **Introduction to AI Workflows:** Understand AI-assisted task execution.
+- **Identifying Suitable Tasks:** Determine which tasks benefit from AI assistance.
+- **Research and Information Synthesis:** Organize and summarize information.
+- **Document Summarization:** Extract important information from documents.
+- **Professional Writing:** Draft and improve workplace communication.
+- **Brainstorming and Planning:** Generate and evaluate alternative ideas.
+- **Problem Decomposition:** Break complex problems into smaller tasks.
+- **Designing Repeatable Workflows:** Build consistent processes for recurring tasks.
+- **Workflow Quality Checks:** Verify the outputs produced at each stage.
+- **Measuring Productivity:** Evaluate time savings and output quality.
+- **AI Workflow Lab:** Design and evaluate a complete workflow.
 
+### Projects and Knowledge Management
+
+- **Chats vs Projects:** Understand the differences between individual conversations and project workspaces.
+- **Project Instructions:** Define reusable instructions for a project.
+- **Knowledge Files:** Supply supported reference documents.
+- **Context Management:** Provide the right information for a task.
+- **Organizing Reference Material:** Structure documentation for easier retrieval and use.
+- **Maintaining Current Information:** Keep project knowledge relevant and up to date.
+- **Project Limitations:** Understand context, file, and feature limitations.
+- **Building a Knowledge Workspace:** Create a practical project using sample documents.
+
+## Further reading
+
+[Claude documentation](https://docs.anthropic.com/) · [Original course materials (main branch)](https://github.com/Nihal106/Claude-Zero-to-Hero/tree/main)
