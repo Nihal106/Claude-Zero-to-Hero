@@ -6,7 +6,7 @@
 
 Claude Projects, Artifacts and Cowork support different ways of collaborating with AI. Projects organize reusable knowledge and instructions; Artifacts provide a dedicated workspace for generated content; Cowork supports delegated multi-step work in eligible environments.
 
-**Level:** Beginner to advanced | **Duration:** 5–6 hours including labs | **Prerequisites:** Modules 01–02, Claude account and authorized sample files.
+**Level:** Beginner to advanced | **Duration:** 7–8 hours including labs | **Prerequisites:** Modules 01–02, Claude account and authorized sample files.
 
 Feature availability varies by plan, platform, organization settings and release. Check the official documentation before teaching. The labs use synthetic information and do not require paid API access, but some product features may require an eligible subscription.
 
@@ -257,6 +257,89 @@ Example: a manual report takes 60 minutes. AI preparation takes 10 minutes, gene
 
 Track factual accuracy, completeness, revision count, time saved, unauthorized actions and user satisfaction. Compare against a manual baseline using equivalent tasks.
 
+## 15. Project Setup and Supported Knowledge
+
+Open Projects in Claude, create a named workspace, configure project instructions and add supported knowledge files. Start a new conversation inside the project and test a question with a known answer. Use the current upload dialog and Help Center to confirm file formats, size limits, knowledge capacity and plan eligibility. Text, code, documents and PDFs are useful sources where supported; scanned PDFs may require visual interpretation. Avoid password-protected or unreadable files. Keep a source inventory with version, owner and classification.
+
+## 16. Automatic Retrieval and Project Memory
+
+Eligible Projects can use automatic retrieval-augmented generation (RAG) as knowledge grows. Instead of assuming every file is included in every request, treat retrieval as a selection process. Exact capacity and eligibility depend on current product documentation.
+
+```mermaid
+flowchart LR
+    A[Approved knowledge files] --> B[Knowledge retrieval]
+    C[User question] --> B
+    B --> D[Relevant context]
+    D --> E[Claude]
+    E --> F[Answer and evidence review]
+```
+
+Project instructions, knowledge retrieval, conversation history and persistent memory serve different purposes. Test a new conversation rather than assuming it inherits all prior chats. Module 08 covers custom RAG implementation.
+
+## 17. Project Sharing and Enterprise Governance
+
+Where supported, choose private or shared visibility and grant the minimum required access. Review whether a member can view, use, edit or manage a project and its knowledge. Permission names vary by plan and interface. Test access with an authorized test account, not sensitive files. Maintain an external authoritative source, document ownership and periodically review membership. Revoke obsolete access.
+
+## 18. Evolving Projects and Beta Capabilities
+
+Newer project experiences may expose shared file libraries, project memory, repository connections or parallel work threads. Treat these as release-dependent capabilities, not universal features of traditional Projects. Check the current release notes and account interface before teaching a beta workflow. If available, test two independent work threads against the same approved reference and verify that their outputs do not overwrite each other.
+
+## 19. Artifact Creation, Revision and Publishing
+
+Ask Claude to create a standalone deliverable, inspect the preview and source where available, and request targeted changes. Use available revision controls or save numbered copies externally. Export or publish only after functional and privacy review. Sharing, remixing and collaboration permissions vary; check the actual visibility and viewer/editor controls rather than assuming a link is private. Remove synthetic or sensitive test content before publication.
+
+## 20. AI-Powered Artifacts
+
+An ordinary interactive artifact can perform client-side calculations or filtering. An AI-powered artifact can invoke supported Claude capabilities for dynamic responses, such as generating a quiz from a topic. Built-in Claude integration, where offered, avoids embedding a personal API key in client code; account eligibility and usage limits still apply.
+
+```mermaid
+flowchart TD
+    A[Viewer input] --> B[Artifact interface]
+    B --> C[Supported Claude integration]
+    C --> D[Generated response]
+    D --> E[Display and validate]
+```
+
+Never expose credentials or assume generated answers are verified. Handle errors, empty inputs and unsupported features explicitly.
+
+## 21. Artifact Storage, Files and Connected Applications
+
+Some artifact environments may offer persistent storage, file inputs or connected application capabilities. Distinguish temporary interface state from persistent personal or shared state. Verify storage scope, retention, quotas, permissions and deletion controls before relying on persistence. Test with synthetic data across a reload and, only with consent, a second authorized account. Do not assume storage is a database with transactional guarantees. Connected applications require separate authorization and review. Exported code can be reviewed in a repository or Claude Code; product-specific runtime integrations may not work outside the original environment.
+
+## 22. Cowork Setup and Execution Environments
+
+Check the current Cowork availability for your subscription, operating system and organization. Open an eligible Claude client, locate Cowork, and review the permissions and execution environment before starting. Desktop access to local folders differs from cloud execution using authorized remote resources. Web and mobile capabilities may differ from desktop. Do not assume a cloud task can access local files or that a local task continues after shutdown.
+
+## 23. Global, Folder and Task Instructions
+
+Where the client supports reusable global or folder instructions, use global rules for consistent preferences, folder rules for workspace-specific constraints, and task instructions for the immediate deliverable. Example global rule: use ISO dates. Folder rule: never modify source reports. Task rule: create this week's summary in output. Resolve conflicting requirements before execution. These instructions are not operating-system permission boundaries.
+
+## 24. Cowork Plugins, Skills and Subagents
+
+A Skill packages reusable task guidance; a connector provides access to external capabilities; a subagent handles a delegated portion of work. Plugins may bundle these components for a domain-specific workflow. Availability and packaging vary. Inspect the publisher, requested access, instructions and dependencies before enabling a plugin. Prefer trusted sources and test in a synthetic workspace. Custom development is covered in Module 10.
+
+## 25. Browser Use, Computer Use and Parallel Work
+
+Supported browser or computer interaction can assist with tasks requiring graphical interfaces. Prefer scoped connectors or APIs when suitable, and never bypass access controls. Treat page content as untrusted. Require review before external submissions, purchases, deletions or sensitive changes. Parallel work can divide independent research or analysis tasks; merge outputs using consistent source IDs and verify duplicates or conflicts.
+
+```mermaid
+flowchart TD
+    A[Bounded task] --> B[Plan independent work]
+    B --> C[Authorized source analysis]
+    B --> D[Authorized document review]
+    C --> E[Merge findings]
+    D --> E
+    E --> F[Human review]
+```
+
+## 26. Scheduled and Recurring Cowork Tasks
+
+Where scheduling is available, define the cadence, time zone, input sources, output destination and stopping conditions. A cloud-capable scheduled task may run without the desktop being awake, but local dependencies, approvals and connector access can prevent completion. Check the current scheduling documentation. Test a manual run before enabling recurrence; review run history, failures and permissions. Disable obsolete schedules.
+
+## 27. Task Monitoring, Recovery and Usage Optimization
+
+Review task plans, progress and permission requests. If a task stalls, identify whether access, file format, context, usage limits or an external service caused the failure. Preserve completed outputs, narrow the remaining scope and retry only unfinished work. Avoid duplicate writes by checking existing outputs before retrying. Use clear deliverables, relevant files and bounded parallelism to reduce unnecessary work. For project-linked Cowork tasks, confirm which knowledge and files are actually available in the selected environment.
+
 ## Knowledge Check
 
 1. How does a Project differ from a standalone chat?
@@ -434,7 +517,61 @@ Paste the two records into Claude chat and request the same summary. Save it man
 
 ---
 
+---
+
+# Hands-On Lab 05 — AI-Powered Artifact
+
+**Duration:** 25 minutes. Requires an eligible Artifact AI integration; otherwise use the chat simulation.
+
+1. Open Claude and request an interactive DevOps interview quiz with a topic input, Generate button and answer explanation.
+2. Ask it to use the supported built-in Claude integration if available, without embedding API keys or sending data to external services.
+3. Enter Kubernetes Services and generate a question. Repeat with Docker volumes.
+4. Verify the response matches the selected topic, check empty-input handling and independently verify technical answers.
+5. Inspect sharing and storage options without publishing. If persistent storage is supported, test saving a synthetic preference and reloading; remove it afterward.
+6. If AI-powered Artifacts are unavailable, generate quiz questions in chat and use a static interactive Artifact. This does not test live AI integration.
+
+Expected: topic-specific questions, clear explanations, no exposed credentials and graceful handling of invalid input.
+
+---
+
+# Hands-On Lab 06 — Cowork Plugins, Instructions and Permissions
+
+**Duration:** 25 minutes. Requires eligible Cowork access; plugin installation is optional.
+
+1. Reuse the synthetic folder from Lab 03 and create a separate output folder for this exercise.
+2. Inspect available global and folder instruction settings. If supported, configure a concise reporting style and a rule prohibiting source modification.
+3. Inspect an available trusted reporting plugin or Skill. Review its publisher, requested permissions and capabilities. Enable it only if appropriate and authorized; no external account connection is required for the baseline exercise.
+4. Ask Cowork to create a new incident report using only the sample inputs, with no external communication.
+5. Verify the report, original files and any permission requests. Record which instructions were followed and which features were available.
+6. Restore changed settings and remove unnecessary plugin access. If Cowork is unavailable, simulate the instruction layers in chat and document that permissions were not tested.
+
+Expected: correct incident counts, unchanged originals and no unauthorized actions.
+
+---
+
+# Hands-On Lab 07 — Schedule an Automated DevOps Report
+
+**Duration:** 20 minutes of setup; actual scheduled execution may take longer.
+
+1. Check whether Cowork scheduling is available. Use synthetic incident data in a supported authorized source accessible to the execution environment.
+2. Run a manual report task first: count incidents, resolved and open records, and unknown durations.
+3. If scheduling is supported, configure a temporary daily report at a chosen local time and verify the time zone. Use a dedicated output destination and prohibit external messages or changes to originals.
+4. Inspect the schedule and run history. Use a test run if available; otherwise wait for the first scheduled execution before marking the lab complete.
+5. Verify the generated report against the source. Record any access or approval failures.
+6. Disable or delete the temporary schedule and remove unnecessary access. If scheduling is unavailable, document the proposed schedule and manually execute the task; this is not a scheduling test.
+
+Expected: two incidents, one resolved and one open when using Lab 03 inputs; no duplicate reports or source modifications.
+
+---
+
 ## Official References
+
+- [What are Projects?](https://support.claude.com/en/articles/9517075-what-are-projects)
+- [Creating and managing Projects](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)
+- [Sharing Artifacts](https://support.claude.com/en/articles/9547008-share-artifacts)
+- [Getting started with Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)
+- [Scheduling Cowork tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)
+
 
 - [Claude Help Center](https://support.claude.com/)
 - [Claude](https://claude.ai/)
