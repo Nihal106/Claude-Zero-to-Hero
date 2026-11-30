@@ -46,7 +46,7 @@ This repository combines detailed explanations, practical examples, hands-on exe
 
 Instead of simply teaching users how to ask questions to an AI assistant, this learning path focuses on understanding how AI works, providing the right context, evaluating generated responses, improving workflows, and using AI responsibly.
 
-The course progresses from using AI assistants to designing repeatable workflows and understanding tool-using AI agents. Advanced agent development is an optional extension, not a prerequisite for the core course or the Associate certification path. The skills covered here are transferable to other AI assistants and tools, including ChatGPT, Gemini, and Microsoft Copilot.
+The course progresses from using AI assistants to designing repeatable workflows and understanding tool-using AI agents. Advanced agent development is an optional extension, not a prerequisite for the core course or the foundational learning path. The skills covered here are transferable to other AI assistants and tools, including ChatGPT, Gemini, and Microsoft Copilot.
 
 Whether you are a student, software developer, DevOps engineer, QA engineer, data analyst, business professional, or someone beginning their AI journey, this repository provides a structured path for developing practical AI skills.
 
@@ -75,7 +75,7 @@ By completing this repository, you will learn how to:
 - Explain the difference between AI assistants, workflow automation, and agentic AI systems.
 - Understand agent loops, tool use, memory, orchestration, and human approval at an introductory level.
 - Recognize the safety, security, and evaluation challenges of tool-using AI systems.
-- Prepare for the Claude Certified Associate – Foundations certification using the current official exam blueprint.
+- Prepare for the Claude Certified Architect – Foundations certification using the current official exam blueprint.
 
 ---
 
@@ -158,7 +158,7 @@ You do not need to complete every module for every goal. Choose the path that ma
 | Path | Recommended Modules | Goal |
 |---|---|---|
 | **AI Beginner** | 00–08, then selected labs | Build AI literacy and learn to use Claude effectively and responsibly. |
-| **Claude Associate Preparation** | 00–08 plus 14, using the current official exam blueprint | Focus on the certification's published domains; the advanced agent module is optional. |
+| **Claude Architect Preparation** | Technical modules plus 14; verify eligibility and current official blueprint | Focus on the certification's published domains; the advanced agent module is optional. |
 | **Professional AI User** | 00–12, plus relevant labs and a capstone | Apply Claude to your role and build repeatable workflows. |
 | **Agentic AI Explorer** | Core modules plus 13, 15.9, and optionally 16.5 | Learn agent concepts and build a small, safety-conscious tool-using example. |
 
@@ -480,7 +480,7 @@ Explore practical applications of AI in data analysis, reporting, research, and 
 
 Explore how AI systems can work toward goals through multiple steps, use approved tools, observe results, and adapt their next actions. This module also introduces the technical building blocks used in AI-enabled applications.
 
-This is an **optional advanced learning path**. Learners can complete the core Claude course without building agents, and agent development is not a stated prerequisite for the Claude Certified Associate – Foundations certification. The module begins with concepts before progressing to API-based practice.
+This is an **optional advanced learning path**. Learners can complete the core Claude course without building agents, and exam candidates should consult the official blueprint for agent architecture requirements. The module begins with concepts before progressing to API-based practice.
 
 📂 **Explore:** [Agentic AI and Advanced Concepts](13-Advanced-AI-Concepts/)
 
@@ -504,7 +504,7 @@ This is an **optional advanced learning path**. Learners can complete the core C
 
 # 14. Claude Certification Preparation
 
-Prepare for the **Claude Certified Associate – Foundations** certification using the current official exam guide and relevant learning resources.
+Prepare for the **Claude Certified Architect – Foundations** certification using the current official exam guide and relevant learning resources.
 
 📂 **Explore:** [Certification Preparation](14-Certification-Preparation/)
 
@@ -578,6 +578,29 @@ Review key concepts and use these resources as a quick reference throughout your
 | 17.7 | [Official Learning Resources](17-Revision-and-Reference/Resources/README.md) | Find documentation, courses, and certification resources. |
 
 ---
+
+## Technical expansion roadmap
+
+These modules are proposed additions; lesson availability is tracked separately. The existing modules remain intact.
+
+| Module | Topic | Status |
+|---|---|---|
+| 18 | [Context Engineering] | Planned expansion |
+| 19 | [Claude Cowork] | Planned expansion |
+| 20 | [Claude Code Fundamentals] | Planned expansion |
+| 21 | [Advanced Claude Code] | Planned expansion |
+| 22 | [Claude API and SDK] | Planned expansion |
+| 23 | [Advanced API Features] | Planned expansion |
+| 24 | [MCP Development] | Planned expansion |
+| 25 | [RAG Engineering] | Planned expansion |
+| 26 | [Claude Agent SDK] | Planned expansion |
+| 27 | [Agent Skills and Subagents] | Planned expansion |
+| 28 | [Production AI Operations] | Planned expansion |
+| 29 | [Claude on AWS and Google Cloud] | Planned expansion |
+
+## Certification scope
+
+Distinguish Academy course completion certificates from professional certification exams. Verify exam eligibility, current domains and weights through the [official Claude Partner Network](https://www.anthropic.com/news/claude-partner-network) and [Anthropic Academy](https://anthropic.skilljar.com/). This independent repository does not guarantee exam coverage or access. The technical expansion is necessary for architect-level preparation.
 
 ## 🧪 How to Use This Repository
 
