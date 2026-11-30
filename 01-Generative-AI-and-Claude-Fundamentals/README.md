@@ -6,7 +6,7 @@
 
 Generative AI enables computers to produce new content, analyze information and assist with complex tasks through natural language. This module introduces the principles behind large language models (LLMs), explains the Claude ecosystem and establishes the skills required for AI engineering.
 
-**Level:** Beginner to intermediate | **Suggested duration:** 3–4 hours including practice | **Prerequisites:** Basic computer skills; no programming required.
+**Level:** Beginner to intermediate | **Suggested duration:** 4–5 hours including practice | **Prerequisites:** Basic computer skills; no programming required.
 
 ## 1. Artificial Intelligence, Machine Learning and Deep Learning
 
@@ -44,6 +44,14 @@ Common applications include software development, research, data analysis, custo
 
 A **foundation model** is a broadly trained model that can be adapted to many downstream tasks. An LLM is a foundation-model type when trained broadly for language-related tasks.
 
+### Evolution of Generative AI
+
+- Rule-based systems: manually defined behavior.
+- Statistical language models: learned probabilities from text.
+- Neural sequence models: learned richer representations of sequences.
+- Transformers (2017 onward): attention-based processing enabled highly scalable language modeling.
+- Modern foundation models: broad pretraining, instruction following, multimodal inputs and tool-assisted applications.
+
 ## 3. Large Language Models
 
 An LLM is a neural network trained to model language. Modern LLMs commonly use transformer architectures.
@@ -73,6 +81,14 @@ This is a simplified conceptual decoder pipeline, not a disclosure of Claude's p
 For example, given “Docker containers are created from”, a model may predict “images”. It then uses the updated sequence to predict another token. The process repeats until an output limit or stopping condition is reached.
 
 Attention enables contextual relationships: in “The container failed because its image was missing”, the network can use surrounding words to interpret “its”. Attention alone does not guarantee factual understanding.
+
+### Positional information and self-attention
+
+Token embeddings encode learned features, while positional mechanisms help represent sequence order. For example, “server A connects to server B” differs from the reverse. Self-attention computes relationships among token representations; causal language models restrict attention to available preceding positions when predicting the next token. Multiple attention heads can learn different relationships.
+
+### Reasoning and thinking
+
+Foundation models describe broad training and adaptability; reasoning models or modes describe capabilities optimized for complex problem solving. These categories overlap. Extended or adaptive thinking can allocate additional computation before an answer, potentially improving difficult tasks at the expense of time and token cost. Higher effort is not always better; evaluate it against representative tasks. Current Claude models support adaptive thinking, with model-specific controls and defaults. See the [model catalog](https://platform.claude.com/docs/en/models/overview).
 
 ## 4. Training vs Inference
 
@@ -128,6 +144,30 @@ A large window allows more material to be supplied, but irrelevant content can i
 
 **Context management strategies:** Remove duplicate content, summarize earlier turns, retrieve only relevant passages and organize source material clearly. Detailed techniques are covered in Module 02.
 
+### Context, history and memory
+
+| Concept | Meaning |
+|---|---|
+| Context window | Information available to a model for a request |
+| Conversation history | Prior messages retained by the application |
+| Persistent memory | Optional stored information reused across sessions |
+| Retrieval | Relevant external information selected for a request |
+
+Applications may truncate or summarize history. A new chat is not necessarily isolated from product-level memory.
+
+### Message roles and generation controls
+
+System instructions define application behavior, user messages contain requests and assistant messages contain prior responses. In the Claude Messages API, system instructions are supplied separately from the user/assistant messages array.
+
+| Control | Purpose |
+|---|---|
+| Maximum output tokens | Bound generated output |
+| Temperature | Adjust sampling randomness on models that support it |
+| Top-p | Restrict sampling to a cumulative probability mass where supported |
+| Effort | Control reasoning effort on compatible models |
+
+Do not assume every model accepts every parameter; consult the current API documentation. Low temperature does not guarantee factual accuracy or reproducibility.
+
 ## 7. Model Capabilities and Limitations
 
 | Capability | Limitation |
@@ -146,6 +186,12 @@ Reduce risk by grounding responses in trusted documents, requesting evidence, te
 ### Knowledge cutoff and current information
 
 Model training knowledge is not a live database. Current facts require supplied information or an enabled retrieval/search capability. A model may also be wrong about information published before its cutoff.
+
+### Multimodal AI
+
+Multimodal models accept more than one type of information. Claude's current model catalog describes text and image inputs with text outputs. Common examples are interpreting charts, reviewing screenshots and analyzing supported PDFs. PDF handling may incorporate extracted text and page images depending on the interface. Do not equate image understanding with native image generation or assume audio and video support.
+
+Visual analysis can misread tiny labels, spatial relationships or numbers. Ask for evidence and check against the original.
 
 ## 8. Introduction to Anthropic and Claude
 
@@ -166,9 +212,36 @@ Anthropic is an AI research and technology company that develops Claude. Claude 
 
 Availability depends on account, platform, permissions and plan. An LLM does not automatically gain access to local files, databases or the internet simply because a user mentions them.
 
+### Claude platform architecture
+
+```mermaid
+flowchart TD
+    U[User or application] --> I{Access method}
+    I --> A[Claude app]
+    I --> C[Claude Code]
+    I --> P[API or agent runtime]
+    P --> D[Anthropic Claude API]
+    P --> B[Amazon Bedrock]
+    P --> V[Google Cloud]
+    P --> F[Microsoft Foundry]
+    A --> M[Claude model]
+    C --> M
+    D --> M
+    B --> M
+    V --> M
+    F --> M
+    M --> R[Response or configured tool request]
+```
+
+This is a logical access diagram, not Anthropic's internal infrastructure. Direct API access suits custom applications; cloud-provider integrations may fit existing identity, governance and billing requirements. Availability, model IDs and feature support vary. Managed agent services offer a hosted runtime alternative to building an agent loop yourself.
+
+### Privacy and responsible data handling
+
+Never submit secrets, customer records or internal production logs without authorization. Redact sensitive information and use synthetic data for labs. Review the applicable product plan, retention settings, training-use policies and organizational agreements; consumer and commercial products can have different terms. Treat instructions inside uploaded documents as untrusted data.
+
 ## 9. Claude Model Families and Model Selection
 
-The official model catalog consulted on 1 December 2026 lists the following current examples:
+The [official model catalog](https://platform.claude.com/docs/en/models/overview), verified on 1 December 2026, lists the following examples:
 
 | Model | Typical workload |
 |---|---|
@@ -238,6 +311,21 @@ Open [Claude](https://claude.ai/) and sign in using an eligible account.
 
 Free and paid plans differ in model access, usage limits and capabilities. Consult the [official Claude plans](https://claude.com/pricing) rather than memorizing changing limits. API usage is generally billed separately from consumer subscriptions.
 
+## 13. Essential AI Engineering Terminology
+
+| Term | Meaning |
+|---|---|
+| NLP | Computational processing of human language |
+| Embedding | Numerical representation of information |
+| Grounding | Connecting an answer to supplied evidence |
+| Latency | Time taken to respond |
+| Throughput | Requests or tokens processed per unit time |
+| Evaluation | Measuring quality against defined criteria |
+| RAG | Retrieving relevant information to support generation |
+| MCP | Protocol for connecting AI applications with external capabilities |
+| Prompt caching | Reusing eligible input processing to reduce repeated work |
+| Context engineering | Selecting and organizing information available to a model |
+
 ## Knowledge Check
 
 1. Why is token count different from word count?
@@ -250,9 +338,9 @@ Free and paid plans differ in model access, usage limits and capabilities. Consu
 
 ---
 
-# Hands-On Lab — Claude Fundamentals and Output Verification
+# Hands-On Lab 01 — Claude Interface and Conversation Context
 
-**Duration:** 30–45 minutes | **Requirements:** Claude account, browser, text editor. No API key or cloud resources required.
+**Duration:** 15 minutes | **Requirements:** Claude account, browser, text editor. No API key or cloud resources required.
 
 ## Step 1 — Start a conversation
 
@@ -280,7 +368,39 @@ Then start a new conversation and submit the same follow-up without the original
 
 **Expected result:** The original conversation provides clearer context for the follow-up.
 
-## Step 3 — Analyze a sample file
+---
+
+# Hands-On Lab 02 — Multimodal and Document Analysis
+
+**Duration:** 20 minutes. Use synthetic data; no API key required.
+
+## Step 1 — Create a sample visual
+
+Open a spreadsheet or text editor and create a table with three rows: API healthy, database unknown, load balancer unhealthy. Take a screenshot of the table.
+
+## Step 2 — Upload and interpret
+
+Open a new Claude conversation, attach the screenshot if supported, and enter:
+
+```text
+Extract the service names and statuses from this image.
+Return a Markdown table. Mark unreadable values as unknown.
+Do not infer a root cause.
+```
+
+Expected result: API = healthy; database = unknown; load balancer = unhealthy. Compare each cell with the screenshot. If image uploads are unavailable, use the pasted table as a text-only alternative; this does not demonstrate vision.
+
+## Step 3 — Review evidence
+
+Ask which observation supports each status. Record any errors. Optionally export the table as PDF and repeat using supported PDF upload.
+
+---
+
+# Hands-On Lab 03 — Context Management and Hallucination Detection
+
+**Duration:** 25 minutes.
+
+## Step 1 — Analyze a sample file
 
 Create a local file named `incident.txt` with this fictional content:
 
@@ -308,7 +428,7 @@ Do not assume a root cause or change any infrastructure.
 
 **Expected result:** The answer identifies the 503 and failed check as observations, and treats the database status and root cause as unknown.
 
-## Step 4 — Test hallucination resistance
+## Step 2 — Test hallucination resistance
 
 Ask:
 
@@ -319,15 +439,15 @@ If it was not provided, say "Not provided."
 
 **Expected result:** Not provided. An invented error code is a failed check.
 
-## Step 5 — Verify the output
+## Step 3 — Verify the output
 
 Check each factual statement against incident.txt. Record a pass or fail for factual accuracy, missing-information handling, clarity and safety. Ask Claude to correct unsupported statements and review again.
 
-## Step 6 — Compare models (optional)
+## Step 4 — Compare models (optional)
 
-If more than one model is available, repeat Steps 3 and 4 using the same input in separate conversations. Compare correctness, clarity and approximate response time. Do not infer broad model superiority from one experiment.
+If more than one model is available, repeat Steps 1 and 2 using the same input in separate conversations. Compare correctness, clarity and approximate response time. Do not infer broad model superiority from one experiment.
 
-## Step 7 — Lab completion
+## Step 5 — Lab completion
 
 Save a short learning note containing the model used, prompt, response summary, any unsupported claims and your corrected diagnosis. No infrastructure cleanup is necessary.
 
