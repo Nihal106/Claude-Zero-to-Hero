@@ -1,0 +1,6 @@
+Synthetic incident INC-042 | checkout service | all times UTC
+10:02  Release v42 deployed.
+10:05  HTTP 5xx error rate rose from 1% to 8%.
+10:08  Team rolled back to v41.
+10:12  HTTP 5xx error rate measured 1%.
+No root cause has been confirmed.
