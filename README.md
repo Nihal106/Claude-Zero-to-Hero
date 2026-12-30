@@ -111,7 +111,7 @@ Complete the course in 6–8 weeks, with approximately 6–8 hours per week for 
 | 03 | [Claude Projects, Artifacts and Cowork](03-Claude-Projects-Artifacts-and-Cowork/README.md) | Knowledge bases, document analysis, reusable instructions and professional workflows |
 | 04 | [Claude Code](04-Claude-Code/README.md) | CLI, CLAUDE.md, plan mode, permissions, Git workflows, hooks and automation |
 | 05 | [Claude API and SDK](05-Claude-API-and-SDK/README.md) | Authentication, Messages API, Python and TypeScript SDKs, streaming, token budgets, multimodal inputs, errors and rate limits |
-| 06 | [Advanced API and Tool Use](06-Advanced-API-and-Tool-Use/README.md) | Tool schemas, tool results, structured outputs, caching, thinking and batch processing |
+| 06 | [Advanced API and Tool Use](06-Advanced-API-and-Tool-Use/README.md) | Strict tool schemas, tool results, bounded loops, structured outputs, prompt caching, adaptive thinking and batches |
 | 07 | [Model Context Protocol (MCP)](07-Model-Context-Protocol/README.md) | Hosts, clients, servers, tools, resources, prompts, transports and security |
 | 08 | [Retrieval-Augmented Generation (RAG)](08-RAG/README.md) | Embeddings, chunking, retrieval, grounding and citations |
 | 09 | [Agentic AI and Workflow Architecture](09-Agentic-AI-and-Workflow-Architecture/README.md) | Agent loops, routing, parallelization, orchestration and human escalation |
