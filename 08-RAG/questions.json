@@ -1,0 +1,9 @@
+[
+  {"question":"What was the checkout error rate at 10:05 UTC?", "relevant":["INC-042/peak"]},
+  {"question":"What was the checkout error rate at 10:12 UTC?", "relevant":["INC-042/recovery"]},
+  {"question":"When was the rollback to v41?", "relevant":["INC-042/rollback"]},
+  {"question":"What was the root cause of the checkout incident?", "relevant":["INC-042/cause"]},
+  {"question":"Compare checkout HTTP 5xx rates at 10:05 and 10:12 UTC.", "relevant":["INC-042/peak","INC-042/recovery"]},
+  {"question":"What was the refund total for checkout?", "relevant":[]},
+  {"question":"Who approved the database migration?", "relevant":[]}
+]

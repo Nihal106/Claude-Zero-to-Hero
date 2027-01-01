@@ -113,7 +113,7 @@ Complete the course in 6–8 weeks, with approximately 6–8 hours per week for 
 | 05 | [Claude API and SDK](05-Claude-API-and-SDK/README.md) | Authentication, Messages API, Python and TypeScript SDKs, streaming, token budgets, multimodal inputs, errors and rate limits |
 | 06 | [Advanced API and Tool Use](06-Advanced-API-and-Tool-Use/README.md) | Strict tool schemas, tool results, bounded loops, structured outputs, prompt caching, adaptive thinking and batches |
 | 07 | [Model Context Protocol (MCP)](07-Model-Context-Protocol/README.md) | Hosts, clients, servers, tools, resources, prompts, MCP Inspector, stdio, Streamable HTTP and security |
-| 08 | [Retrieval-Augmented Generation (RAG)](08-RAG/README.md) | Embeddings, chunking, retrieval, grounding and citations |
+| 08 | [Retrieval-Augmented Generation (RAG)](08-RAG/README.md) | Chunking, keyword and vector search, Claude citations, abstention and retrieval evaluation |
 | 09 | [Agentic AI and Workflow Architecture](09-Agentic-AI-and-Workflow-Architecture/README.md) | Agent loops, routing, parallelization, orchestration and human escalation |
 | 10 | [Claude Agent SDK, Skills and Subagents](10-Claude-Agent-SDK-Skills-and-Subagents/README.md) | Agent execution, reusable skills, delegation, permissions and session management |
 | 11 | [AI Evaluation and Troubleshooting](11-AI-Evaluation-and-Troubleshooting/README.md) | Test datasets, rubrics, hallucinations, tool selection and failure recovery |
